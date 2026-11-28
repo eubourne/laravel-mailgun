@@ -42,7 +42,7 @@ class MailgunServiceProvider extends ServiceProvider
 
             return MailgunApiClient::create(
                 apiKey: $config->get('services.mailgun-api.secret'),
-                endpoint: $config->get('services.mailgun-api.endpoint')
+                endpoint: $config->get('services.mailgun-api.endpoint') ?? 'https://api.mailgun.net'
             );
         });
     }

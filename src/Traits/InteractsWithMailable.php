@@ -46,7 +46,7 @@ trait InteractsWithMailable
      * @param string|null $mailer
      * @return SentMessage|null
      */
-    protected function sendOnMailer(Mailable $mailable, string $mailer = null): ?SentMessage
+    protected function sendOnMailer(Mailable $mailable, ?string $mailer = null): ?SentMessage
     {
         $mailerName = $mailer ?: $this->getMailerName($mailable);
         $mailer = $this->mailManager->mailer($mailerName);

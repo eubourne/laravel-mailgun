@@ -93,7 +93,7 @@ class Mailer extends \Illuminate\Mail\Mailer
             throw new InvalidArgumentException('Only mailables may be queued.');
         }
 
-        if (is_string($queue)) {
+        if (is_string($queue) || $queue instanceof BackedEnum) {
             $view->onQueue($queue);
         }
 
@@ -105,7 +105,7 @@ class Mailer extends \Illuminate\Mail\Mailer
      *
      * @param DateTimeInterface|DateInterval|int $delay
      * @param MailableContract $view
-     * @param string|null $queue
+     * @param BackedEnum|string|null $queue
      * @return mixed
      *
      * @throws InvalidArgumentException
@@ -116,8 +116,10 @@ class Mailer extends \Illuminate\Mail\Mailer
             throw new InvalidArgumentException('Only mailables may be queued.');
         }
 
-        return $this->setMailerIfEmpty($view, $this->name)->later(
-            $delay, is_null($queue) ? $this->queue : $queue
-        );
+        if ($queue !== null) {
+            $view->onQueue($queue);
+        }
+
+        return $this->setMailerIfEmpty($view, $this->name)->later($delay, $this->queue);
     }
 }

@@ -271,7 +271,7 @@ class MailSendCommand extends CommandAbstract implements PromptsForMissingInput
      * @param bool $bold
      * @return string
      */
-    protected function formatEmail(string $address, ?string $name = null, string $color = null, bool $bold = false): string
+    protected function formatEmail(string $address, ?string $name = null, ?string $color = null, bool $bold = false): string
     {
         return $name
             ? "{$name} <{$this->format(text: $address, color: $color, bold: $bold)}>"

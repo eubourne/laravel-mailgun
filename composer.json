@@ -14,14 +14,18 @@
     "php": "^8.3",
     "mailgun/mailgun-php": "^4.3",
     "nyholm/psr7": "^1.8",
-    "symfony/mailer": "^7.1",
-    "illuminate/mail": "^11.33|^12.25",
+    "symfony/mailer": "^7.1 || ^8.0",
+    "illuminate/mail": "^11.33 || ^12.25 || ^13.0",
     "psr/http-client": "^1.0",
     "laravel/prompts": "^0.3.2",
-    "illuminate/console": "^11.33|^12.25",
-    "illuminate/validation": "^11.33|^12.25",
-    "symfony/var-dumper": "^7.1",
-    "illuminate/config": "^11.33|^12.25"
+    "illuminate/console": "^11.33 || ^12.25 || ^13.0",
+    "illuminate/validation": "^11.33 || ^12.25 || ^13.0",
+    "symfony/var-dumper": "^7.1 || ^8.0",
+    "illuminate/config": "^11.33 || ^12.25 || ^13.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+    "phpunit/phpunit": "^11.5.50 || ^12.5.8 || ^13.0"
   },
   "config": {
     "allow-plugins": {
@@ -30,6 +34,9 @@
   },
   "autoload": {
     "psr-4": { "EuBourne\\LaravelMailgun\\": "src/" }
+  },
+  "scripts": {
+    "test": "@php vendor/bin/phpunit"
   },
   "extra": {
     "laravel": {
